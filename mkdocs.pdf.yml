@@ -1,0 +1,15 @@
+INHERIT: mkdocs.yml
+
+plugins:
+  - search
+  - with-pdf:
+      output_path: ../reports/hw1.pdf
+      cover_title: Отчёт по заданию 1
+      cover_subtitle: Генераторы статических сайтов для публикации результатов исследований
+      author: Илья Алешин
+      copyright: ИТМО, 2026
+      toc_level: 0
+      ordered_chapter_level: 0
+      exclude_pages:
+        - ^$
+        - hw2/

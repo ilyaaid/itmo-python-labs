@@ -6,6 +6,7 @@ site/
 build/
 dist/
 .deploy/
+reports/
 
 .DS_Store
 
