@@ -1,0 +1,32 @@
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes
+    # Автоматический запуск после сбоя или перезагрузки сервера.
+    restart: unless-stopped
+    # Запустить шлюз для Telegram.
+    command: ["gateway", "run"]
+    # Логи контейнера в журнал системы; лимиты заданы в journald.conf на VPS.
+    logging:
+      driver: journald
+      options:
+        tag: hermes
+    environment:
+      # UID/GID пользователя hermes на сервере: файлы в bind mounts будут принадлежать ему.
+      PUID: "1000"
+      PGID: "1000"
+      # Разрешённые пути для файловых инструментов; рабочий каталог задаётся отдельно в config.yaml.
+      HERMES_WRITE_SAFE_ROOT: "/opt/data:/workspace"
+      # Доступ только для пользователей, разрешённых в настройках шлюза и Telegram.
+      GATEWAY_ALLOW_ALL_USERS: "false"
+      TELEGRAM_ALLOW_ALL_USERS: "false"
+    volumes:
+      # Настройки, сессии и память Hermes.
+      - type: bind
+        source: /home/hermes/.hermes
+        target: /opt/data
+      # Рабочие файлы: terminal.cwd в /opt/data/config.yaml должен быть /workspace.
+      # Каталог на сервере должен принадлежать hermes:hermes.
+      - type: bind
+        source: /home/hermes/workspace
+        target: /workspace

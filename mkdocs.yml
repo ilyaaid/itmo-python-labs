@@ -9,5 +9,5 @@ theme:
 
 nav:
   - Главная: index.md
-  - T4: t4.md
-  - P4: p4.md
+  - HW1: hw1/index.md
+  - HW2: hw2/index.md
